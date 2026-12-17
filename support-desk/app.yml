@@ -1,0 +1,49 @@
+version: 2
+
+name: SUPPORT_DESK_APP
+database: SUPPORT_DESK_DB
+schema: APP
+query_warehouse: SUPPORT_DESK_WH
+
+compute_resource: SERVERLESS
+runtime: node
+
+label: "サポートデスク"
+description: "お客様相談室の問い合わせを AI で仕分け、ナレッジを根拠にした回答案と、お客様の声の要約を見る例（架空データ）"
+icon: public/icon.svg
+
+# Deploy (README: Live 版):
+#   snow app deploy -c <connection> --role SUPPORT_DESK_APP_ROLE
+
+ignore:
+  - node_modules
+  - .env*
+  - __pycache__
+  - "*.pyc"
+  - .next
+  - .git
+  - snowflake.log
+  - output
+  - out
+  - "*.tsbuildinfo"
+
+install:
+  commands:
+    - ["npm", "ci", "--include=dev"]
+
+build:
+  commands:
+    - ["npm", "run", "build"]
+    # For standalone mode
+    - ["cp", "-r", ".next/static", ".next/standalone/.next/static"]
+    - ["cp", "-r", "public", ".next/standalone/public"]
+    # Standalone includes its own node_modules. Drop the root copy, the links into it
+    # under .next/node_modules, and the build cache in .next/cache.
+    - ["rm", "-rf", "node_modules", ".next/node_modules", ".next/cache"]
+
+run:
+  command: ["node", ".next/standalone/server.js"]
+
+# Serverless checks this path to decide whether a new version is ready. It points at
+# app/status/route.ts, which answers without querying Snowflake.
+health_check: /status

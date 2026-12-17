@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* dark: utilities follow the .dark class set by components/theme-provider.tsx */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * 配色「相談室の窓口」（docs/DESIGN.md）
+ * 藍紫（インディゴ）を主色に、淡いラベンダーの地。急ぎ・安全はコーラル、解決はティール。
+ * ダークは「夜間窓口」：深い藍の地に、明るめの藍紫とコーラル。
+ */
+@layer base {
+  :root {
+    --background: #f5f4fc;
+    --foreground: #1f1d3d;
+    --card: #ffffff;
+    --card-foreground: #1f1d3d;
+    --popover: #ffffff;
+    --popover-foreground: #1f1d3d;
+
+    --primary: #5b5bd6;
+    --primary-foreground: #ffffff;
+    --primary-soft: #ecebfd;
+    --secondary: #eeedf8;
+    --secondary-foreground: #2c2a52;
+    --muted: #efeef8;
+    --muted-foreground: #62607f;
+    --accent: #e7e6fb;
+    --accent-foreground: #2c2a52;
+    --destructive: #d9472b;
+    --destructive-foreground: #ffffff;
+    --border: #e1e0f0;
+    --input: #d6d4ea;
+    --ring: #5b5bd6;
+    --radius: 0.75rem;
+
+    --coral: #e5533a;
+    --coral-soft: #fde9e4;
+    --teal: #0f9384;
+    --teal-soft: #dcf4ef;
+    --amber: #a86a00;
+    --amber-soft: #fbf0d9;
+    --sidebar: #ffffff;
+    --bubble-customer: #ffffff;
+    --bubble-agent: #ecebfd;
+
+    --chart-1: #5b5bd6;
+    --chart-2: #e5533a;
+    --chart-3: #0f9384;
+    --chart-4: #c9891a;
+    --chart-5: #8e5ac8;
+    --chart-6: #3a8fd9;
+    --chart-7: #b9b7d3;
+    --chart-8: #6fb35a;
+    --chart-grid: #e7e6f3;
+    --chart-axis: #6b6a86;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-sidebar: var(--sidebar);
+  --color-bubble-customer: var(--bubble-customer);
+  --color-bubble-agent: var(--bubble-agent);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: 'Noto Sans JP Variable', 'Hiragino Sans', 'Yu Gothic UI', system-ui, sans-serif;
+  --font-display: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Noto Sans JP Variable', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  .dark {
+    --background: #13122a;
+    --foreground: #ecebff;
+    --card: #1c1b3a;
+    --card-foreground: #ecebff;
+    --popover: #201f42;
+    --popover-foreground: #ecebff;
+    --primary: #9a9af5;
+    --primary-foreground: #13122a;
+    --primary-soft: #2a2960;
+    --secondary: #24234a;
+    --secondary-foreground: #ecebff;
+    --muted: #201f40;
+    --muted-foreground: #a9a8c8;
+    --accent: #2a2958;
+    --accent-foreground: #ecebff;
+    --destructive: #ff8a73;
+    --destructive-foreground: #13122a;
+    --border: #2e2d55;
+    --input: #3a3966;
+    --ring: #9a9af5;
+
+    --coral: #ff8a73;
+    --coral-soft: #3d2230;
+    --teal: #4fd1bd;
+    --teal-soft: #173a3b;
+    --amber: #f0c060;
+    --amber-soft: #3a3020;
+    --sidebar: #17162f;
+    --bubble-customer: #23224a;
+    --bubble-agent: #2c2b63;
+
+    --chart-1: #9a9af5;
+    --chart-2: #ff8a73;
+    --chart-3: #4fd1bd;
+    --chart-4: #f0c060;
+    --chart-5: #c39af0;
+    --chart-6: #78b8f0;
+    --chart-7: #6e6c99;
+    --chart-8: #9bd68a;
+    --chart-grid: #2a2950;
+    --chart-axis: #a9a8c8;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--primary-soft);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .phrase {
+    word-break: auto-phrase;
+    text-wrap: pretty;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* Chips: small rounded labels (category, sentiment, SLA, Snowflake feature) */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@utility animate-rise {
+  animation: rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+}
