@@ -98,7 +98,7 @@ snow app deploy -c <接続名> --role SUPPORT_DESK_APP_ROLE
 snow sql -c <接続名> --role SUPPORT_DESK_APP_ROLE -q "GRANT USAGE ON APPLICATION SERVICE SUPPORT_DESK_DB.APP.SUPPORT_DESK_APP TO ROLE SUPPORT_DESK_VIEWER"
 ```
 
-手元の `next dev` で Live 版を動かすときは、`support-desk/` で `SNOWFLAKE_CONNECTION_NAME=<接続名> SNOWFLAKE_ROLE=SUPPORT_DESK_APP_ROLE SNOWFLAKE_WAREHOUSE=SUPPORT_DESK_WH npm run dev` を実行します。接続が OAuth（ブラウザでのログイン）で、ロールを変えると新しいログインを求められる場合は、`scripts/sql-bridge.py` の説明のとおり、Snowflake CLI のセッションを使う開発用の中継を使えます（`127.0.0.1` だけで待ち受け、デプロイしたアプリは使いません）。
+手元の `next dev` で Live 版を動かすときは、`support-desk/` で `SNOWFLAKE_CONNECTION_NAME=<接続名> SNOWFLAKE_ROLE=SUPPORT_DESK_APP_ROLE SNOWFLAKE_WAREHOUSE=SUPPORT_DESK_WH npm run dev` を実行します。初回はブラウザで Snowflake のログインが開きます（OAuth）。OAuth のトークンはロールごとに発行されるので、ロールを変えるともう一度ログインを求められます。PAT やキーペアのプロファイルを `SNOWFLAKE_CONNECTION_NAME` に指定することもできます。
 
 ### 作られるオブジェクト
 
@@ -153,7 +153,7 @@ snow sql -c <接続名> -f sql/cleanup.sql
 - 回答案の根拠は、検索の上位の記事と、その本文が参照する記事だけに絞っています。記事のない話題（Wi-Fi が切れるなど）では、根拠なしの下書きになり、画面に「記事なし」と出ます
 - サンプル版のナレッジ検索は、記録した 6 つの検索例だけに答えます。回答案は、受信箱に並ぶ 73 件だけを記録しています（解決済みの問い合わせは Live 版でも回答案を作りません）
 - サンプル版で保存した返信や下書きの時刻は、ブラウザの今の時刻です
-- 手元の `next dev` を OAuth の接続でアプリのロールに切り替えると、Node のドライバーがブラウザでのログインを求めることがあります。そのときは `scripts/sql-bridge.py` を使います
+- 手元の `next dev` を OAuth の接続でアプリのロールに切り替えると、Node のドライバーがブラウザでのログインを求めます（トークンがロールごとのため）。バックグラウンドで起動するときは、PAT やキーペアの接続を使ってください
 
 ## CoCo で自分のデータに合わせる
 
@@ -180,7 +180,7 @@ sfguide-support-desk/
     ├── app/          #   画面（page.tsx / page.sample.tsx）と API ルート（app/api/**/route.ts）
     ├── components/   #   画面の部品（*-view.tsx）と UI 部品
     ├── lib/          #   SQL（sql.ts）・データの取り出し（desk.ts）・SDK（snowflake.ts）。lib/sample/ はサンプル版
-    ├── scripts/      #   build-try.mjs・write-404.mjs・record-snapshot.mjs・sql-bridge.py
+    ├── scripts/      #   build-try.mjs・write-404.mjs・record-snapshot.mjs
     └── app.yml       #   App Runtime の設定
 ```
 

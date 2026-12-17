@@ -2,7 +2,7 @@
  * Data access for サポートデスク (server only). Reads the views in SUPPORT_DESK_DB (sql/06_app.sql),
  * queries Cortex Search, and calls AI_COMPLETE / AI_AGG at request time. User input is always bound.
  */
-import { runQuery } from '@/lib/db-client';
+import { snowflake } from '@/lib/snowflake';
 import { db, DRAFT_MODEL, SQL } from '@/lib/sql';
 import type {
   ActionResult,
@@ -63,7 +63,8 @@ const sentiment = (v: unknown): Sentiment =>
   (['positive', 'negative', 'neutral', 'mixed'].includes(str(v)) ? str(v) : 'unknown') as Sentiment;
 
 async function q(sql: string, binds?: unknown[]): Promise<Row[]> {
-  return (await runQuery(sql, binds)).rows;
+  const result = await snowflake.query(sql, binds ? { binds: binds as never } : undefined);
+  return result.rows as Row[];
 }
 
 async function asOf(): Promise<string> {
